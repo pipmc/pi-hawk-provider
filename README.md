@@ -98,7 +98,7 @@ and builds the provider list from permitted OpenAI/Anthropic-compatible models.
 
 Only models that name-match pi's built-in `openai`/`anthropic` model IDs are registered. The extension reuses built-in defaults (API type, reasoning capability, input types, context window, max tokens, and cost fields).
 
-For supported Anthropic models, the extension also registers an extra `(fast)` variant that routes with Anthropic fast mode enabled. Right now this only applies to the literal model ID `claude-opus-4-6`.
+Anthropic fast mode is a global toggle (`/fast on|off|status`, or the `HAWK_FAST_MODE` env var) rather than a separate model variant. When it's on, requests for fast-tier-capable models are routed through the in-extension proxy, which injects `body.speed = "fast"` plus the `fast-mode-2026-02-01` beta. Supported model IDs: `claude-opus-4-6`, `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`. Any other model passes through as standard tier. Fast tier bills at roughly 6× standard Opus pricing.
 
 Discovery runs:
 

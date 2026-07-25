@@ -165,7 +165,7 @@ let piRef: ExtensionAPI | undefined;
 
 /**
  * Global fast-mode toggle. When true, `streamHawk` sets the marker header
- * on requests for fast-mode-capable Anthropic models (Opus 4.6 / 4.7 / 4.8)
+ * on requests for fast-mode-capable Anthropic models (Opus 4.6 / 4.7 / 4.8 / 5)
  * and the in-extension proxy injects `body.speed = "fast"` plus the
  * `fast-mode-2026-02-01` beta. Always emits as standard tier on any other
  * model regardless of this flag — the user picks the model via the model
@@ -557,7 +557,8 @@ function isFastModeCapableModel(modelId: string): boolean {
 	return (
 		id === "claude-opus-4-6" ||
 		id === "claude-opus-4-7" ||
-		id === "claude-opus-4-8"
+		id === "claude-opus-4-8" ||
+		id === "claude-opus-5"
 	);
 }
 
@@ -980,7 +981,7 @@ export function streamHawk(
 		console.warn(
 			`[pi-hawk-provider] /fast is ON but ${modelConfig.upstreamModel} doesn't support ` +
 				`Anthropic fast tier — running this turn as standard. ` +
-				`Pick claude-opus-4-6, -4-7, or -4-8 to use fast mode.`,
+				`Pick claude-opus-4-6, -4-7, -4-8, or claude-opus-5 to use fast mode.`,
 		);
 	}
 
@@ -1165,7 +1166,9 @@ function registerFastModeCommand(pi: ExtensionAPI): void {
 				: `hawk fast mode: ${fastModeEnabled ? "ON" : "off"}`;
 
 			const lines: string[] = [heading];
-			lines.push("  Active on claude-opus-4-6 / -4-7 / -4-8 only (other models pass through).");
+			lines.push(
+				"  Active on claude-opus-4-6 / -4-7 / -4-8 / claude-opus-5 only (other models pass through).",
+			);
 			lines.push("  ~6× standard Opus pricing when billed against fast tier.");
 			lines.push(`  Preference persisted to ${statePath()}.`);
 
