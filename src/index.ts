@@ -651,7 +651,7 @@ function buildDiscoveredModels(permittedModelNames: string[]): HawkModelConfig[]
 		// model variant; replaced by the global `/fast on|off` toggle.
 		// Capability check is now per-turn in `streamHawk` via
 		// `isFastModeCapableModel`. Cost is reported as standard tier in the
-		// picker — the `/fast on` handler warns about the ~6× multiplier.
+		// picker — the `/fast on` handler warns about the ~2× multiplier.
 	}
 
 	models.sort((a, b) => {
@@ -1169,7 +1169,7 @@ function registerFastModeCommand(pi: ExtensionAPI): void {
 			lines.push(
 				"  Active on claude-opus-4-6 / -4-7 / -4-8 / claude-opus-5 only (other models pass through).",
 			);
-			lines.push("  ~6× standard Opus pricing when billed against fast tier.");
+			lines.push("  ~2× standard Opus pricing when billed against fast tier.");
 			lines.push(`  Preference persisted to ${statePath()}.`);
 
 			if (!fastModeProxy) {
